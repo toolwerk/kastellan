@@ -4,8 +4,7 @@ import ServiceManagement
 import AppKit
 import KastellanCore
 
-/// Einstellungen der App, gespeichert in `<Home>/settings.json`. Telemetrie-Schalter schreibt `telemetry.json`,
-/// das der Core in beiden Prozessen liest.
+/// Einstellungen der App, gespeichert in `<Home>/settings.json`.
 @Observable
 @MainActor
 final class AppSettings {
@@ -26,7 +25,6 @@ final class AppSettings {
     func increaseText() { if canIncreaseText { textSizeStep += 1 } }
     func decreaseText() { if canDecreaseText { textSizeStep -= 1 } }
     func resetText() { textSizeStep = Self.defaultTextSizeStep }
-    var telemetryEnabled: Bool { didSet { saveTelemetry() } }
     var launchAtLogin: Bool {
         didSet { applyLaunchAtLogin() }
     }
@@ -53,7 +51,6 @@ final class AppSettings {
     }
 
     private static var file: URL { AppPaths.home.appendingPathComponent("settings.json") }
-    private static var telemetryFile: URL { AppPaths.home.appendingPathComponent("telemetry.json") }
     private var loading = true
 
     init() {
@@ -61,7 +58,6 @@ final class AppSettings {
         showInMenuBar = stored.showInMenuBar
         keepInDock = stored.keepInDock
         textSizeStep = Self.clamp(stored.textSizeStep)
-        telemetryEnabled = Self.readTelemetry()
         launchAtLogin = SMAppService.mainApp.status == .enabled
         loading = false
         // Kein apply() hier: NSApp existiert während App.init noch nicht. Das Fenster setzt windowVisible.
@@ -102,21 +98,6 @@ final class AppSettings {
             loading = true
             launchAtLogin = SMAppService.mainApp.status == .enabled
             loading = false
-        }
-    }
-
-    private static func readTelemetry() -> Bool {
-        guard let data = try? Data(contentsOf: telemetryFile),
-              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let enabled = obj["enabled"] as? Bool else { return false }
-        return enabled
-    }
-
-    private func saveTelemetry() {
-        guard !loading else { return }
-        let obj: [String: Any] = ["enabled": telemetryEnabled]
-        if let data = try? JSONSerialization.data(withJSONObject: obj, options: [.prettyPrinted]) {
-            try? data.write(to: Self.telemetryFile, options: .atomic)
         }
     }
 }

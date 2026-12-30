@@ -50,14 +50,6 @@ struct SettingsView: View {
 
                 UpdatesCard()
 
-                Card(title: "Telemetrie") {
-                    CardRow(last: true) {
-                        Text("Fehler an telemetrie.staude.cc melden"); Spacer()
-                        Toggle("Fehler melden", isOn: $settings.telemetryEnabled).toggleStyle(.switch).labelsHidden()
-                    }
-                }
-                caption("Standardmäßig aus. Eingeschaltet werden Fehlertyp, Meldung, Komponente, Provider und Aktion gemeldet. Nie Passwörter, Tokens oder Parameter. Nicht zustellbare Meldungen warten im Postausgang und werden beim nächsten Start nachgeliefert. Die Änderung gilt für neu gestartete MCP-Server sofort, für die App nach dem nächsten Start.")
-
                 Card(title: "Dateien") {
                     CardRow(last: true) {
                         VStack(alignment: .leading, spacing: 4) {

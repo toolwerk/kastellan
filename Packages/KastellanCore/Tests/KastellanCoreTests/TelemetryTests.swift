@@ -4,10 +4,10 @@ import Testing
 
 struct TelemetryTests {
     @Test func dsnParsing() {
-        let dsn = Telemetry.DSN("https://a72bba9093ea458e81780d0b490356ed@telemetrie.staude.cc/1")
-        #expect(dsn?.key == "a72bba9093ea458e81780d0b490356ed")
-        #expect(dsn?.storeURL.absoluteString == "https://telemetrie.staude.cc/api/1/store/")
-        #expect(Telemetry.DSN("https://telemetrie.staude.cc/1") == nil)
+        let dsn = Telemetry.DSN("https://0123456789abcdef0123456789abcdef@glitchtip.example.com/1")
+        #expect(dsn?.key == "0123456789abcdef0123456789abcdef")
+        #expect(dsn?.storeURL.absoluteString == "https://glitchtip.example.com/api/1/store/")
+        #expect(Telemetry.DSN("https://glitchtip.example.com/1") == nil)
         #expect(Telemetry.DSN("kaputt") == nil)
     }
 
@@ -46,10 +46,11 @@ struct TelemetryTests {
 
     @Test func optInRules() {
         #expect(Telemetry.isOptedIn(environment: [:], fileSetting: nil) == false)
-        #expect(Telemetry.isOptedIn(environment: [:], fileSetting: true) == true)
+        #expect(Telemetry.isOptedIn(environment: [:], fileSetting: true) == false)
         #expect(Telemetry.isOptedIn(environment: [:], fileSetting: false) == false)
-        #expect(Telemetry.isOptedIn(environment: ["KASTELLAN_TELEMETRY": "on"], fileSetting: nil) == true)
-        #expect(Telemetry.isOptedIn(environment: ["KASTELLAN_TELEMETRY": "ON"], fileSetting: false) == false)
+        #expect(Telemetry.isOptedIn(environment: ["KASTELLAN_TELEMETRY": "on"], fileSetting: true) == false)
+        #expect(Telemetry.isOptedIn(environment: ["KASTELLAN_SENTRY_DSN": ""], fileSetting: true) == false)
+        #expect(Telemetry.isOptedIn(environment: ["KASTELLAN_SENTRY_DSN": "https://k@example.com/1"], fileSetting: false) == false)
         #expect(Telemetry.isOptedIn(environment: ["KASTELLAN_SENTRY_DSN": "https://k@example.com/1"], fileSetting: nil) == true)
         #expect(Telemetry.isOptedIn(environment: ["KASTELLAN_SENTRY_DSN": "https://k@example.com/1", "KASTELLAN_TELEMETRY": "off"], fileSetting: true) == false)
     }

@@ -69,9 +69,12 @@ jobs:
           - runner: windows-2022
             arch: x64
             build_arch: amd64
+          # Visual Studio 18 auf diesem Runner verlangt Clang 22, Swift 6.3.1 bringt eine ältere Version mit.
+          # Das Makro schaltet nur die Versionsprüfung der STL ab (Fehler STL1000 beim Bau von swift-crypto).
           - runner: windows-11-arm
             arch: arm64
             build_arch: arm64
+            swift_flags: -Xcc -D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH -Xcxx -D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
@@ -82,7 +85,7 @@ jobs:
           tag: 6.3.1-RELEASE
           build_arch: ${{ matrix.build_arch }}
       - name: Bauen
-        run: swift build -c release
+        run: swift build -c release ${{ matrix.swift_flags }}
       - name: Paketieren
         shell: pwsh
         run: |
@@ -106,7 +109,7 @@ jobs:
             kastellan-windows-${{ matrix.arch }}.zip.sha256
       - name: Core testen
         continue-on-error: true
-        run: swift test --package-path Packages/KastellanCore
+        run: swift test --package-path Packages/KastellanCore ${{ matrix.swift_flags }}
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

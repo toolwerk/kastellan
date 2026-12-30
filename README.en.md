@@ -166,7 +166,7 @@ Besides the resource tools (`<resource>_<action>`, for example `mailbox_list`) t
 - Credentials live only in the keychain, never in files or in the log.
 - No MCP tool writes credentials. You enter them only in the app.
 - Generated passwords go, per profile, only into the result, into the keychain, to Bitwarden or to 1Password.
-- Error telemetry is off by default. When switched on, the app reports error type, message, component, provider and action to the project's GlitchTip instance or to your own DSN (`KASTELLAN_SENTRY_DSN`), never passwords, tokens or parameters.
+- Kastellan sends no telemetry to the project. To collect errors in your own GlitchTip or Sentry instance, set its DSN in `KASTELLAN_SENTRY_DSN`. The app then reports error type, message, component, provider and action, never passwords, tokens or parameters.
 - No analytics, no tracking.
 
 ## What Kastellan does not do

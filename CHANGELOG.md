@@ -23,6 +23,10 @@ Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1
 - hosting.de: SSH- und FTP-Nutzer anlegen und Cronjobs scheiterten bei Webspaces in einem Paket mit „Bundle membership cannot be changed“. `webspaceUpdate` schickt `bundleId` jetzt unverändert mit.
 - hosting.de: Scheitert nach dem Anlegen eines SSH- oder FTP-Nutzers das Eintragen des Webspace-Zugriffs, löscht Kastellan den Nutzer wieder, statt ihn ohne Zugriff liegen zu lassen.
 
+### Removed
+
+- Eingebautes Telemetrie-Ziel und der Schalter „Telemetrie“ in den Einstellungen. Kastellan sendet Fehler nur noch an eine eigene GlitchTip- oder Sentry-Instanz, angegeben über `KASTELLAN_SENTRY_DSN`. `KASTELLAN_TELEMETRY=on` allein schaltet nichts mehr ein.
+
 ## [0.3.0] - 2026-10-09
 
 Namecheap ist der siebte Anbieter. Kastellan liest Domains, ändert DNS, Mail-Weiterleitungen und Domain-Einstellungen und liest Zertifikate. Nameserver-Wechsel brauchen ab dieser Version bei allen Anbietern eine Freigabe.
