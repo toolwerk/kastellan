@@ -68,8 +68,8 @@ struct HelpView: View {
                 Card(title: "Telemetrie") {
                     CardRow(last: true) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Standardmäßig aus. Eingeschaltet gehen Fehler an telemetrie.staude.cc (GlitchTip): Fehlertyp, Meldung, Komponente, Provider, Aktion. Keine Passwörter, Tokens oder Parameter.").kFont(.caption).foregroundStyle(.secondary)
-                            Text("Einschalten in den Einstellungen oder mit KASTELLAN_TELEMETRY=on. Eigene Instanz über KASTELLAN_SENTRY_DSN; KASTELLAN_TELEMETRY=off schaltet immer ab.").kFont(.caption).foregroundStyle(.secondary)
+                            Text("Aus, solange kein eigenes Ziel angegeben ist. Kastellan sendet nichts an das Projekt. Mit eigener GlitchTip- oder Sentry-Instanz werden gemeldet: Fehlertyp, Meldung, Komponente, Provider, Aktion. Keine Passwörter, Tokens oder Parameter.").kFont(.caption).foregroundStyle(.secondary)
+                            Text("Eigene Instanz über die Umgebungsvariable KASTELLAN_SENTRY_DSN. KASTELLAN_TELEMETRY=off oder \"enabled\": false in telemetry.json schaltet immer ab.").kFont(.caption).foregroundStyle(.secondary)
                         }
                     }
                 }

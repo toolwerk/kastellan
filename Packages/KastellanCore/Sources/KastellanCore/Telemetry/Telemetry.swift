@@ -3,9 +3,8 @@ import Foundation
 /// Fehler-Telemetrie an GlitchTip (Sentry-Store-API), ohne Fremdpaket.
 ///
 /// Gemeldet werden nur Fehler und Warnungen: Typ, Meldung, Komponente, Provider, Aktion. Nie Passwörter,
-/// Tokens oder Parameter. Standardmäßig aus; eingeschaltet über die Einstellungen (`{"enabled": true}` in
-/// `<Home>/telemetry.json`), `KASTELLAN_TELEMETRY=on` oder eine eigene `KASTELLAN_SENTRY_DSN`. Ziel ist die
-/// eigene DSN, sonst die eingebaute Instanz des Projekts.
+/// Tokens oder Parameter. Kastellan bringt kein Ziel mit: gesendet wird nur an eine eigene Instanz, die über
+/// `KASTELLAN_SENTRY_DSN` angegeben ist. Ohne diese Angabe bleibt die Telemetrie aus.
 public actor Telemetry {
     public static let shared = Telemetry()
 
@@ -30,8 +29,6 @@ public actor Telemetry {
     }
 
     public enum Level: String, Sendable { case fatal, error, warning, info }
-
-    public static let defaultDSN = "https://a72bba9093ea458e81780d0b490356ed@telemetrie.staude.cc/1"
 
     private var dsn: DSN?
     private var breadcrumbSource: (@Sendable (Date) -> [Breadcrumb])?
@@ -70,7 +67,7 @@ public actor Telemetry {
             enabled = false
             return
         }
-        dsn = DSN(env["KASTELLAN_SENTRY_DSN"] ?? Self.defaultDSN)
+        dsn = env["KASTELLAN_SENTRY_DSN"].flatMap { DSN($0) }
         enabled = dsn != nil
         #if DEBUG
         environment = "development"
@@ -284,15 +281,12 @@ public actor Telemetry {
         return out
     }
 
-    /// Telemetrie ist aus, bis jemand sie bewusst einschaltet: in den Einstellungen (`telemetry.json`
-    /// mit `enabled: true`), mit `KASTELLAN_TELEMETRY=on` oder einer eigenen `KASTELLAN_SENTRY_DSN`.
-    /// `KASTELLAN_TELEMETRY=off` und `enabled: false` gewinnen immer.
+    /// Telemetrie ist aus, bis jemand mit `KASTELLAN_SENTRY_DSN` ein eigenes Ziel angibt.
+    /// `KASTELLAN_TELEMETRY=off` und `enabled: false` in `telemetry.json` gewinnen immer.
     static func isOptedIn(environment env: [String: String], fileSetting: Bool?) -> Bool {
         let flag = env["KASTELLAN_TELEMETRY"]?.lowercased()
         if flag == "off" || fileSetting == false { return false }
-        if flag == "on" { return true }
-        if let custom = env["KASTELLAN_SENTRY_DSN"], !custom.isEmpty { return true }
-        return fileSetting == true
+        return env["KASTELLAN_SENTRY_DSN"]?.isEmpty == false
     }
 
     /// `enabled` aus `<Home>/telemetry.json`, `nil` ohne Datei oder Eintrag.

@@ -164,7 +164,7 @@ Neben den Ressourcen-Tools (`<ressource>_<aktion>`, zum Beispiel `mailbox_list`)
 - Zugangsdaten liegen ausschließlich im Schlüsselbund, nie in Dateien oder im Protokoll.
 - Kein MCP-Tool schreibt Zugangsdaten. Sie legst du nur in der App an.
 - Erzeugte Passwörter gehen je Profil wahlweise nur ins Ergebnis, in den Schlüsselbund, nach Bitwarden oder nach 1Password.
-- Fehler-Telemetrie ist standardmäßig aus. Eingeschaltet meldet die App Fehlertyp, Meldung, Komponente, Provider und Aktion an die GlitchTip-Instanz des Projekts oder an eine eigene DSN (`KASTELLAN_SENTRY_DSN`), nie Passwörter, Tokens oder Parameter.
+- Kastellan sendet keine Telemetrie an das Projekt. Wer Fehler in einer eigenen GlitchTip- oder Sentry-Instanz sammeln will, gibt deren DSN über `KASTELLAN_SENTRY_DSN` an. Gemeldet werden dann Fehlertyp, Meldung, Komponente, Provider und Aktion, nie Passwörter, Tokens oder Parameter.
 - Keine Analyse, kein Tracking.
 
 ## Was Kastellan nicht macht
